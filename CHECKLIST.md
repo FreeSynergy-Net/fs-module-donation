@@ -19,3 +19,6 @@ Open items to complete this repo. Tick the existing line when done.
 - [ ] `WorkOffer` waits for the resource offer sheet (card at fs-module-resource, written with the first code commit): no second offer shape
 - [ ] Kit rows: gift floor (no reciprocal intent); independence per holder; enroll refused for AI and bots, key never leaves the vault; result hidden from other givers until the decision; overrule refused for the result's own giver; write-once result; revoke voids open attempts; unverified list shows nothing; machine actor refused any other word; `job.announce` refused for a machine; a giver sees only their own attempts; `attempt.return` on a voided or expired attempt is refused and writes nothing
 - [ ] Platform rule: the leaf decisions stay pure (no OS, no clock, no network; facts come in as values) so they build for wasm and iOS
+- [ ] 25.12. K1 The trash and versions words of the kind `work-jobs` are not marked human_only (today `ai_access = "no"` covers them); mark them when the natives come
+- [ ] 25.12. K2 `inputDigest` is free text: it must become a checked digest kind before any native reads it
+- [ ] 25.12. K3 The workflow callers pin the tool at 7ace83d7, which is far behind tool main; move the pin with the next head and refresh the stale comment in `.github/workflows/windows.yml`
