@@ -1,0 +1,22 @@
+# Wörter des Spendenmoduls (Unicode MessageFormat 2). Ein Eintrag je Bezeichnung der Blätter der Arten (commands.toml). Quelle der Wahrheit; `fs-release pack-texts` packt sie. Deutsche Datei: card (Übersetzung durch Haiku).
+donation.ask.delete = Diesen Job löschen? Er wird in den Papierkorb verschoben.
+donation.choice.build = Build
+donation.choice.expired = Abgelaufen
+donation.choice.open = Offen
+donation.choice.returned = Zurückgegeben
+donation.choice.test = Test
+donation.choice.verify = Prüfen
+donation.choice.voided = Annulliert
+donation.description = Beschreibung
+donation.giver = Giver
+donation.input-digest = Input digest
+donation.job = Job
+donation.lease-until = Lease bis
+donation.machine = Machine
+donation.project = Projekt
+donation.state = Status
+donation.title = Titel
+donation.trust = Vertrauensprofil
+donation.work-attempt = Attempt
+donation.work-job = Job
+donation.work-kind = Art der Arbeit

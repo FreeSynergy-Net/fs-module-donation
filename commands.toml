@@ -1,0 +1,64 @@
+# Source of the donation module's catalog: the kinds of donated work as DATA on the object layer (a job of a project, and an attempt of a giver's machine on that job).
+# 0.1.0 DECLARES NO NATIVES ("declared = handled", as the task module 0.1.0): a command that has no handler is never offered. So this
+# sheet lists NO command of its own: the job is created by its owner through the generic words of the kind, and the attempt has no write word at all, because only the natives
+# of a later release write it (attempt.claim, attempt.return; the machine actor of the donor). Nothing here lets an AI seat or a machine write anything: create, update and
+# delete of a job are human_only; the attempt has no write word.
+# NOT in 0.1.0 (CHECKLIST, they come by key in a later head after an unfreeze with two rows): the field `result` of an attempt (it is added together with the native that writes
+# it and a sight rule AT THE DOOR: only the giver of the attempt reads it until the job's decision; a field hidden only by a form is no protection), the kind `WorkOffer`
+# (waits for the resource offer sheet: no second offer shape), the natives job.announce / attempt.claim / attempt.return / machine.enroll / machine.revoke / job.withdraw /
+# job.overrule, the leaf decisions (result.same_digest, result.attested, result.tests_green, giver.in_group), sandbox.run and the signed job list.
+# Design: donated work on the object layer; the rules of the later natives (one attempt per giver and job, the result hidden from other givers until the decision, the machine actor with only claim and return) are listed in CHECKLIST.md.
+# EXTENDS: both kinds are to extend Task, but the tool does not resolve a parent of another module yet (`unknown-parent: WorkJob extends Task`, fs-blueprint commands, 25.12.2026): until it does, each kind carries its own title and description and no `extends` line (card in CHECKLIST).
+module = "donation"
+contract = "donation"
+contract_version = "0.1.0"
+scope = "own-contract"
+form_source_level = 2
+provides = ["donation"]
+commands = []
+host = ">= 0.4"
+# The rights rule of the whole sheet (the host refuses a sheet with none): a job belongs to its owner alone until a `sees` key says more.
+rights = "owner-only"
+requires = [{ "module" = "person", "required" = true, "at_least" = "0.9.1" }]
+
+[[kinds]]
+kind = "work-jobs"
+ai_access = "no"
+object = "WorkJob"
+names = "title"
+label = "donation.work-job"
+sets = [{ "set" = "records", "version" = 1 }, { "set" = "records.trash", "version" = 1 }, { "set" = "records.versions", "version" = 1 }]
+# a job is the owner's act and the owner's alone until the natives of the group right `donation.announce` exist
+words = [
+  { word = "create", human_only = true },
+  { word = "update", human_only = true },
+  { word = "delete", human_only = true, expect = "required", ask = "donation.ask.delete" },
+]
+# Every input is pinned by digest (floor, M6): `input_digest` is required and a job without one cannot be made.
+field = [
+  { name = "title", basic = "text", required = true, label = "donation.title" },
+  { name = "description", basic = "multilineText", label = "donation.description" },
+  { name = "project", basic = "text", required = true, label = "donation.project" },
+  { name = "workKind", basic = "choice", choices = ["test", "build", "verify"], required = true, label = "donation.work-kind" },
+  { name = "inputDigest", basic = "text", required = true, label = "donation.input-digest" },
+  { name = "trust", basic = "text", required = true, label = "donation.trust" },
+]
+
+[[kinds]]
+kind = "work-attempts"
+ai_access = "no"
+object = "WorkAttempt"
+names = "title"
+label = "donation.work-attempt"
+sets = []
+# a giver sees only their own attempts (the job's owner sees all of the job's attempts: the owner always sees, host rule). No write word of its own: it is made and ended only
+# by the natives of a later release (the machine actor's claim and return), so nobody can write an attempt by hand today.
+sees = { via = "giver" }
+field = [
+  { name = "title", basic = "text", required = true, read_only = true, label = "donation.title" },
+  { name = "job", basic = "reference", target = "WorkJob", required = true, read_only = true, label = "donation.job" },
+  { name = "giver", basic = "reference", target = "Person", required = true, read_only = true, label = "donation.giver" },
+  { name = "machine", basic = "text", read_only = true, label = "donation.machine" },
+  { name = "leaseUntil", basic = "dateTime", read_only = true, label = "donation.lease-until" },
+  { name = "state", basic = "choice", choices = ["open", "returned", "voided", "expired"], read_only = true, label = "donation.state" },
+]

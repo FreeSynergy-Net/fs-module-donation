@@ -4,7 +4,12 @@ Open items to complete this repo. Tick the existing line when done.
 
 - [x] 22.12. DN-0 Facts gathered (attestation crates, rebuild verification, container control, small sandbox runtime, the resource module's offer shape)
 - [x] 22.12. DN-1 Paper: command keys, doors and leaf decisions as rows, with both advisors' security rows (draft r4)
-- [ ] DN-2 Sheets `WorkJob`, `WorkAttempt`, `WorkOffer` and their kit rows; needs the Task kind released and the resource offer on the object layer
+- [x] 25.12. DN-2a Sheets `WorkJob` and `WorkAttempt` (0.1.0, no natives declared)
+- [ ] DN-2b Sheet `WorkOffer` and the kit rows of the sheets; needs the resource offer sheet on the object layer (no second offer shape)
+- [ ] DN-2c `extends Task` for both kinds: the tool says `unknown-parent` for a parent kind of another module (fs-blueprint commands); until it resolves one, each kind carries its own title and description
+- [ ] DN-2d Field `result` of an attempt (digest, attestation, report, artifacts, machine, written once) TOGETHER with the native that writes it and a sight rule AT THE DOOR (only the giver of the attempt reads it until the job's decision), with kit rows; a field hidden only by a form is no protection
+- [ ] DN-2e The natives by key (job.announce, attempt.claim, attempt.return, machine.enroll, machine.revoke, job.withdraw, job.overrule) after an unfreeze of this repo with two advisor rows; list only words that have a handler
+- [x] 25.12. German texts (texts/de.mf2): Haiku translation of texts/en.mf2 (proofreading later)
 - [ ] DN-3 `sandbox.run` Linux backend, then a security look; Windows and macOS later
 - [ ] DN-4 Build module: a run started for an attempt, inside the box, artifacts to files, attestation through the in-toto format package
 - [ ] DN-5 Acceptance leaves and `build.reproduce` against the CI digest

@@ -1,0 +1,22 @@
+# Words of the donation module (Unicode MessageFormat 2). One entry per label of the kind sheets (commands.toml). Source of truth; `fs-release pack-texts` packs it. German file: card (Haiku translation).
+donation.ask.delete = Delete this job? It goes to the trash.
+donation.choice.build = Build
+donation.choice.expired = Expired
+donation.choice.open = Open
+donation.choice.returned = Returned
+donation.choice.test = Test
+donation.choice.verify = Verify
+donation.choice.voided = Voided
+donation.description = Description
+donation.giver = Giver
+donation.input-digest = Input digest
+donation.job = Job
+donation.lease-until = Lease until
+donation.machine = Machine
+donation.project = Project
+donation.state = State
+donation.title = Title
+donation.trust = Trust profile
+donation.work-attempt = Attempt
+donation.work-job = Job
+donation.work-kind = Kind of work
