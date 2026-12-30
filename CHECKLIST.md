@@ -21,4 +21,5 @@ Open items to complete this repo. Tick the existing line when done.
 - [ ] Platform rule: the leaf decisions stay pure (no OS, no clock, no network; facts come in as values) so they build for wasm and iOS
 - [ ] 25.12. K1 The trash and versions words of the kind `work-jobs` are not marked human_only (today `ai_access = "no"` covers them); mark them when the natives come
 - [ ] 25.12. K2 `inputDigest` is free text: it must become a checked digest kind before any native reads it
-- [ ] 25.12. K3 The workflow callers pin the tool at 7ace83d7, which is far behind tool main; move the pin with the next head and refresh the stale comment in `.github/workflows/windows.yml`
+- [ ] 31.12. Kit row of the attempts: a second human who does not own an attempt gets nothing from get, list, count, search, feed, links and export (the kind has NO `sees` key, owner only); it is a row of the module kit, written with the first native that makes an attempt
+- [ ] 31.12. The reveal: a `sees` that widens an attempt to the announcer of its job at the decision, only together with the native that decides and the field `result`

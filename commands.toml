@@ -51,9 +51,9 @@ object = "WorkAttempt"
 names = "title"
 label = "donation.work-attempt"
 sets = []
-# a giver sees only their own attempts (the job's owner sees all of the job's attempts: the owner always sees, host rule). No write word of its own: it is made and ended only
-# by the natives of a later release (the machine actor's claim and return), so nobody can write an attempt by hand today.
-sees = { via = "giver" }
+# NO `sees` key: while a kind has no `sees` key the host reads every record OWNER ONLY, so another human giver gets no row of an
+# attempt that is not theirs. No write word of its own: it is made and ended only by the natives of a later release (the machine actor's claim and return), so nobody can write
+# an attempt by hand today. A `sees` that shows the attempt to the job's announcer at the decision is the reveal card (CHECKLIST.md), not part of this release.
 field = [
   { name = "title", basic = "text", required = true, read_only = true, label = "donation.title" },
   { name = "job", basic = "reference", target = "WorkJob", required = true, read_only = true, label = "donation.job" },
